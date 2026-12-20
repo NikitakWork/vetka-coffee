@@ -1,69 +1,78 @@
-# DESIGN: Vetka Coffee Roasters (вымышленный бренд)
+# DESIGN: Vetka Coffee Roasters (fictional brand)
 
-Допущения, которые нужно подтвердить: сайт на русском, цены в ₽, обжарочная в Санкт-Петербурге (вымышленная), доставка курьерскими службами по России.
+Assumptions: the site is in Russian, prices are in rubles (₽), the roastery is in Saint Petersburg (fictional), and delivery goes through courier services across Russia. UI strings below are given in English; the site itself is in Russian.
 
-Название: Vetka (по-русски «ветка», ветка кофейного дерева с ягодами). Короткое, читается в латинице и кириллице.
+Name: Vetka is Russian for "branch", here a coffee branch with cherries. Short, and it reads in both Latin and Cyrillic.
 
-## Идея
-Страница читается как этикетка и карточка каптинга: линейки, ключ-значение, цифры справа. Одно запоминающееся место: **шкала вкуса** на товаре и в карточке (ось «ярко — глубоко» с отметкой). Всё остальное тихое.
+## Idea
 
-Главная — не «hero + 3 карточки + отзывы». Порядок: крупная фраза и фото ягод, затем таблица «Сейчас в обжарке» (партии с датой обжарки и ценой), затем блок про обжарку с цифрами, затем график отправки и ссылка на FAQ.
+The page reads like a label or a cupping card: rules, key-value pairs, numbers on the right. One memorable element: **the taste scale** on the product page and in the card (an axis from "bright" to "deep" with a marker). Everything else stays quiet.
 
-## Палитра (контраст проверен расчётом)
+The home page is not "hero + 3 cards + reviews". Order: a large phrase and a photo of cherries, then a "Currently roasting" table (lots with roast date and price), then a roasting block with numbers, then the shipping schedule and a link to the FAQ.
 
-| Токен | Hex | Роль | Контраст |
+## Palette (contrast calculated)
+
+| Token | Hex | Role | Contrast |
 |---|---|---|---|
-| Бумага | #ECEAE4 | фон страницы | текст 13.4:1 |
-| Обёртка | #F7F6F2 | карточки, поля | текст 14.9:1 |
-| Эспрессо | #2B1E18 | основной текст, подвал | |
-| Зола | #6B6258 | второстепенный текст | 5.0:1 на бумаге |
-| Вишня | #9B2D30 | кнопка «В корзину», акцент | 6.2:1 на бумаге, белый на ней 6.9:1 |
-| Вишня тёмная | #7E2226 | hover/pressed | 9.1:1 |
-| Охра | #74540C | ноты «сладкое», метки | 5.8:1 |
-| Зелень | #4F5F3F | ноты «чай, трава», наличие | 5.7:1 |
-| Какао | #6B4A35 | ноты «шоколад, орех» | 6.6:1 |
-| Линия | #7D776C | границы полей и контролов | 3.7:1 (нужно ≥3:1) |
-| Линия мягкая | #C9C5BB | декоративные разделители | только декор |
+| Paper | #ECEAE4 | page background | text 13.4:1 |
+| Wrapper | #F7F6F2 | cards, fields | text 14.9:1 |
+| Espresso | #2B1E18 | main text, footer | |
+| Ash | #6B6258 | secondary text | 5.0:1 on Paper |
+| Cherry | #9B2D30 | "Add to cart" button, accent | 6.2:1 on Paper, white on it 6.9:1 |
+| Cherry dark | #7E2226 | hover/pressed | 9.1:1 |
+| Ochre | #74540C | "sweet" notes, labels | 5.8:1 |
+| Green | #4F5F3F | "tea, herbs" notes, availability | 5.7:1 |
+| Cocoa | #6B4A35 | "chocolate, nut" notes | 6.6:1 |
+| Line | #7D776C | borders of fields and controls | 3.7:1 (needs 3:1 or more) |
+| Soft line | #C9C5BB | decorative dividers | decoration only |
 
-Фиолетово-синих градиентов, свечений и стекла нет. Бежево-терракотовый шаблон обходим: вишня холодная и тёмная, фон серо-тёплый.
+No violet-blue gradients, glows or glass. The beige-and-terracotta template is avoided: the cherry is cold and dark, and the background is a warm grey.
 
-## Шрифты (оба с кириллицей, через next/font, самохостинг)
-- **Литата (Literata)**: заголовки и длинный текст. Антиква с оптической осью: крупные размеры контрастные, мелкие устойчивые. Даёт «печатную» серьёзность.
-- **Голос Текст (Golos Text)**: интерфейс, цены, характеристики, фильтры. Гротеск, сделан под экран, хорошо читается в мелких размерах. Табличные цифры проверены в браузере: работают.
+## Fonts (both with Cyrillic, via next/font, self-hosted)
 
-Inter не используется.
+- **Literata**: headings and long text. A serif with an optical size axis: contrasty at large sizes, sturdy at small ones. Gives a printed seriousness.
+- **Golos Text**: interface, prices, specs, filters. A grotesque designed for screens that reads well small. Tabular figures were checked in the browser and work.
 
-## Шкала типографики (1.25, fluid через clamp)
-12.8 / 14 / 16 (основной) / 20 / 25 / 31 / 39 / 49 / 61 px.
-- Заголовки: Literata, 500–600, межстрочный 1.1–1.2, без капслока.
-- Текст: Literata 17–18 px, межстрочный 1.6, ширина ≤ 68 знаков.
-- Интерфейс: Golos Text 14–16 px, 400/500.
-- Цены и граммовки: Golos Text, табличные цифры.
-- Заглавные буквы и разреженный трекинг не используются; подписи в нижнем регистре обычным предложением.
+Inter is not used.
 
-## Отступы и сетка
-База 4 px: 4, 8, 12, 16, 24, 32, 48, 64, 96. Контейнер 1280 px, поля 16 (моб.) / 32 (десктоп). Каталог: 2 колонки до 1024, 3 колонки 1024–1279, 4 колонки от 1280. Товар: 7/5 колонок на десктопе, одна колонка на мобильном.
+## Type scale (1.25, fluid via clamp)
 
-## Радиусы и границы
-Картинки и карточки 0, кнопки и поля 2 px, фильтр-чипы полностью скруглены. Границы 1 px цвета «Линия». Теней нет, глубина через фон «Обёртка».
+12.8 / 14 / 16 (base) / 20 / 25 / 31 / 39 / 49 / 61 px.
+- Headings: Literata, 500-600, line height 1.1-1.2, no all caps.
+- Body: Literata 17-18 px, line height 1.6, width up to 68 characters.
+- Interface: Golos Text 14-16 px, 400/500.
+- Prices and weights: Golos Text, tabular figures.
+- No capital letters for labels and no wide tracking; captions are written as ordinary sentences in lower case.
 
-## Компоненты
-- **Карточка каталога**: упаковка на подложке, название (Literata 20), строка «Эфиопия, мытая», три ноты с цветной точкой категории, мини-шкала, цена «от 790 ₽ за 250 г», кнопка «В корзину».
-- **Шкала вкуса**: линия с отметкой, подписи концов «ярко» и «глубоко», текстовый дубль для скринридера.
-- **Выбор веса и помола**: радио-сегменты (250 г / 1 кг; зерно, воронка, аэропресс, эспрессо, мока, френч-пресс), цена в кнопке обновляется.
-- **Фильтры**: боковая колонка (десктоп), шторка снизу (моб.). Страна, обработка, профиль, помол, счётчик результатов.
-- **Таблица происхождения**: ключ слева, значение справа, линии между строками (страна, регион, высота, сорт, обработка, дата урожая, цена зелёного за кг).
-- **Рецепт**: граммы, вода, температура, помол, таймлайн заливов.
-- **Аккордеон**: заголовки Literata, нативный `details`.
-- **Корзина**: боковая панель и страница, количество, вес, помол, итог, порог бесплатной доставки.
-- **Кнопки**: основная заполненная вишнёвая; вторая с контуром. Фокус: двойное кольцо 2 px Эспрессо + 2 px Обёртка.
-- **Иконки**: только Lucide, штрих 1.5 px. Эмодзи нет.
+## Spacing and grid
 
-## Тон текстов
-Факты вместо эпитетов: страна, высота, обработка, дата, граммы. Активный залог, предложения короткие. Кнопки называют действие: «В корзину», «Оформить заказ». Ошибки говорят, что случилось и что сделать. Пример: «Обжарили во вторник, отправили в среду. Пакет приезжает на 2–4 день после обжарки».
+4 px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Container 1280 px, side padding 16 (mobile) / 32 (desktop). Catalog: 2 columns up to 1024, 3 columns from 1024 to 1279, 4 columns from 1280. Product: 7/5 columns on desktop, one column on mobile.
 
-## Фото
-Unsplash/Pexels с указанием автора в README и в подписи на странице «О нас». Упаковки рисуем сами в SVG (единый стиль, без чужих брендов). Если подходящего фото нет, аккуратная плашка-плейсхолдер.
+## Radius and borders
 
-## Движение
-Одна сцена: шкала вкуса анимируется один раз при появлении. Остальное только по действию пользователя. `prefers-reduced-motion` отключает.
+Images and cards 0, buttons and fields 2 px, filter chips fully rounded. Borders are 1 px in the "Line" color. No shadows; depth comes from the "Wrapper" background.
+
+## Components
+
+- **Catalog card:** the bag on a backing, the name (Literata 20), a line such as "Ethiopia, washed", three notes with a colored category dot, a mini scale, the price "from 790 ₽ for 250 g", an "Add to cart" button.
+- **Taste scale:** a line with a marker, end labels "bright" and "deep", a text duplicate for screen readers.
+- **Weight and grind picker:** radio segments (250 g / 1 kg; whole bean, pour-over cone, AeroPress, espresso, moka, French press); the price on the button updates.
+- **Filters:** a side column on desktop, a bottom sheet on mobile. Country, process, profile, grind, result count.
+- **Origin table:** key on the left, value on the right, lines between rows (country, region, altitude, variety, process, harvest date, green price per kg).
+- **Recipe:** grams, water, temperature, grind, a timeline of pours.
+- **Accordion:** Literata headings, native `details`.
+- **Cart:** a side panel and a page, quantity, weight, grind, total, free-delivery threshold.
+- **Buttons:** primary filled cherry; secondary outlined. Focus: a double ring, 2 px Espresso plus 2 px Wrapper.
+- **Icons:** Lucide only, 1.5 px stroke. No emoji.
+
+## Copy tone
+
+Facts instead of adjectives: country, altitude, process, date, grams. Active voice, short sentences. Buttons name the action: "Add to cart", "Checkout". Errors say what happened and what to do. Example: "Roasted Tuesday, shipped Wednesday. The bag arrives 2-4 days after roasting."
+
+## Photos
+
+Unsplash or Pexels with the author named in the README and in the caption on the About page. Bags are drawn in SVG (one style, no third-party brands). If there is no suitable photo, a neat placeholder is used.
+
+## Motion
+
+One scene: the taste scale animates once on appearance. Everything else responds to user action only. `prefers-reduced-motion` turns it off.

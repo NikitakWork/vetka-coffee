@@ -1,121 +1,121 @@
 # REFERENCES
 
-Исследованы 6 действующих roaster-сайтов. Тексты, логотипы и фото не копируются — берём только принципы.
+Six live roaster sites were studied. Copy, logos and photos are not reused; only principles are.
 
-**Как собрано.** Playwright-скриншоты и вычисленные стили (шрифты, фон) для Sey, Onyx, Tim Wendelboe, Square Mile (`docs/reference-screenshots/`). Для Blue Bottle и Coffee Collective — только извлечённый текст страниц (визуально не смотрел, выводы по ним ограничены структурой и подачей). Дата проверки: 16.12.2026.
+**How it was collected.** Playwright screenshots and computed styles (fonts, background) for Sey, Onyx, Tim Wendelboe and Square Mile (`docs/reference-screenshots/`). For Blue Bottle and Coffee Collective only extracted page text was used, with no visual review, so conclusions about them are limited to structure and presentation. Checked on 16 Dec 2026.
 
-**Чего нет.** «Rocket Coffee» из списка не исследовал: не нашёл однозначного действующего бренда с таким названием и не стал угадывать. Если имелся в виду конкретный сайт — пришли ссылку.
+**Not covered.** "Rocket Coffee" from the original list was not studied: no single active brand by that name could be identified, so it was skipped rather than guessed.
 
 ---
 
 ## 1. Onyx Coffee Lab (onyxcoffeelab.com)
 
-Шрифты (замерено): Montserrat для интерфейса, рукописный/готический Bajern и Kapra для заголовков, белый фон.
+Fonts (measured): Montserrat for the interface, handwritten/gothic Bajern and Kapra for headings, white background.
 
-**Берём**
-- **Строка вкуса в карточке каталога**: 4–5 нот через разделитель + уровень обжарки одной строкой под ценой. Решение о покупке принимается, не открывая товар.
-- **Шкала «Traditional — Modern»** на товаре: вкус как положение на оси, а не только список слов. Основа нашего вкусового профиля.
-- **Фильтры по реальным признакам кофе**: уровень обжарки, происхождение, обработка, сорт, кофеин. У нас — страна, обработка, профиль, помол.
-- **Рецепт заваривания на карточке**: граммы, вода и температура, помол в микронах, таймлайн заливов (0:00 bloom 50 г, 0:30 …). Лучший пример «рецепта, который можно повторить».
-- **Блок с цифрами о происхождении**: высота (masl), сорт, обработка, метод сушки.
+**Taking**
+- **A taste line in the catalog card:** 4-5 notes with a separator, plus the roast level on one line under the price. The buying decision happens without opening the product.
+- **A "Traditional - Modern" scale** on the product page: taste as a position on an axis, not only a list of words. The basis of our taste profile.
+- **Filters by real coffee attributes:** roast level, origin, process, variety, caffeine. Ours: country, process, profile, grind.
+- **A brewing recipe on the card:** grams, water and temperature, grind in microns, a pour timeline (0:00 bloom 50 g, 0:30 ...). The best example of a recipe you can repeat.
+- **A block of origin figures:** altitude (masl), variety, process, drying method.
 
-**Не берём**
-- Готический/рукописный шрифтовой бренд и череп-маскот: вырастает из их истории, нам чужой.
-- Бегущую строку новостей в шапке и чат-виджет: шум, ломает доступность.
-- Бесконечно длинную карточку (история, себестоимость, график профиля обжарки): для портфолио-магазина это перегруз. Берём идею, сжимаем.
-- Заглавные буквы во всех мелких подписях: читается хуже и выглядит как шаблон.
+**Not taking**
+- The gothic/handwritten brand typography and the skull mascot: they grow out of their history and are foreign to us.
+- The news ticker in the header and the chat widget: noise that hurts accessibility.
+- The endlessly long card (story, cost breakdown, roast profile chart): too heavy for a portfolio shop. We take the idea and compress it.
+- Capital letters on all small labels: harder to read and looks like a template.
 
 ## 2. Square Mile (shop.squaremilecoffee.com)
 
-Шрифты: Basis Grotesque (текст), Univers Pro Black (заголовки, капслок). Белый фон.
+Fonts: Basis Grotesque (text), Univers Pro Black (headings, all caps). White background.
 
-**Берём**
-- **Структура карточки**: название → тип (Espresso / Filter / Decaf) → 3 ноты → страны → цена → «Add 350g». Всё необходимое и ничего лишнего.
-- **Быстрый фильтр-переключатель** Show All / Espresso / Filter / Decaf в одну строку над сеткой: первый и самый частый срез каталога.
-- **Рамка в цвет упаковки** вокруг карточки: цвет — носитель идентичности линейки.
-- **Блок Coffee information**: roast level, country, process, variety, producer — столбик «ключ: значение».
-- **Цена и вес в кнопке**: действие и объём в одном элементе.
+**Taking**
+- **Card structure:** name, type (Espresso / Filter / Decaf), 3 notes, countries, price, "Add 350g". Everything needed and nothing extra.
+- **A quick filter switch** Show All / Espresso / Filter / Decaf on one line above the grid: the first and most common cut of the catalog.
+- **A border in the bag's color** around the card: color carries the identity of the line.
+- **A "Coffee information" block:** roast level, country, process, variety, producer as a "key: value" column.
+- **Price and weight on the button:** the action and the quantity in one element.
 
-**Не берём**
-- Всплывающие модалки при загрузке (на скриншоте окно лояльности перекрывает каталог): прямо вредит конверсии и доступности.
-- Капслок-заголовки тяжёлым гротеском: слишком «британский рынок», не наша интонация.
-- Две кнопки «Read More» и «Add» на одной карточке: дублирование цели клика.
+**Not taking**
+- Pop-up modals on load (in the screenshot a loyalty window covers the catalog): directly harmful to conversion and accessibility.
+- All-caps headings in a heavy grotesque: too much the British market, not our tone.
+- Two buttons, "Read More" and "Add", on one card: two competing click targets.
 
 ## 3. Tim Wendelboe (timwendelboe.no)
 
-Шрифты: Fedra Serif (заголовки), Fedra Sans и Instrument Sans (текст). Фон тёплый светлый #F6EDE7, тёмно-зелёный подвал.
+Fonts: Fedra Serif (headings), Fedra Sans and Instrument Sans (text). Warm light background #F6EDE7, dark green footer.
 
-**Берём**
-- **Структура товара — полный образец**: фото упаковки на природном фоне слева, справа название, одно предложение-характеристика, количество, одна кнопка с ценой «Add to cart — 235 kr». Дальше блок «About this coffee» слева и аккордеоны справа.
-- **Одно предложение вместо списка нот** в заголовке товара («чистый и выразительный, цветочные, цитрусовые и косточковые ноты»).
-- **Аккордеоны**: сорт, как произведён, доставка, как заваривать. Длинное убирается, но находится.
-- **Дата урожая** в характеристиках — признак честного специализированного обжарщика.
-- **Личные заметки обжарщика** отдельным блоком с фото фермера: доверие без отзывов.
-- **Засечные заголовки + гротеск в тексте**: хорошая основа, идём похожим путём, но с другими шрифтами.
+**Taking**
+- **The product page structure, a full model:** photo of the bag on a natural background on the left; on the right the name, one descriptive sentence, quantity, one button with the price "Add to cart - 235 kr". Then an "About this coffee" block on the left and accordions on the right.
+- **One sentence instead of a note list** in the product header ("clean and expressive, floral, citrus and stone fruit notes").
+- **Accordions:** variety, how it was produced, shipping, how to brew. Long material is tucked away but findable.
+- **Harvest date** in the specs: a sign of an honest specialty roaster.
+- **The roaster's personal notes** as a separate block with a photo of the farmer: trust without reviews.
+- **Serif headings with a grotesque for text:** a good basis; we go a similar way with different fonts.
 
-**Не берём**
-- Жёлтый плашечный блок и оранжевую кнопку Vipps: чужой региональный контекст.
-- Модальное окно поверх товара при загрузке.
-- Цену только в кнопке без выбора веса: нам нужен выбор веса и помола.
+**Not taking**
+- The yellow panel block and the orange Vipps button: a foreign regional context.
+- The modal window over the product on load.
+- A price only in the button with no weight choice: we need a choice of weight and grind.
 
 ## 4. Sey Coffee (seycoffee.com)
 
-Шрифты (замерено): GT Super Text (антиква, текст) + GT America Condensed (узкий гротеск, навигация и заголовки, трекинг и капслок).
+Fonts (measured): GT Super Text (serif, text) and GT America Condensed (narrow grotesque, navigation and headings, tracking and all caps).
 
-**Берём**
-- **Цифры происхождения как ключ-значение**: Varietal / Region / Altitude (2 500 masl) / Harvest / Processing — коротко, без прилагательных.
-- **Прозрачность цены**: на товаре показан закупочный и импортный $/кг. Для вымышленного бренда — сильный и честный ход, делаем свой вариант (цена зелёного кофе за кг у производителя).
-- **Дисциплина каталога**: только текущие партии, остальное в архиве. Нет «залежавшихся» карточек.
-- **Операционная фраза**: «Orders are roasted on Tuesday and shipped on Wednesday» — график обжарки как доверие. Делаем свой.
-- **Воздух и тишина**: крупное фото ягод, один маленький заголовок, одна кнопка-контур.
+**Taking**
+- **Origin figures as key-value:** Varietal / Region / Altitude (2,500 masl) / Harvest / Processing. Short, no adjectives.
+- **Price transparency:** the product page shows the purchase and import price per kg. For a fictional brand this is a strong, honest move; we make our own version (the producer's price of green coffee per kg).
+- **Catalog discipline:** only current lots, the rest in an archive. No stale cards.
+- **An operational sentence:** "Orders are roasted on Tuesday and shipped on Wednesday". The roasting schedule builds trust. We make our own.
+- **Air and quiet:** a large photo of cherries, one small heading, one outlined button.
 
-**Не берём**
-- Белый хедер 120 px и капслок-меню с большим трекингом: выглядит как у всех «минималистичных» брендов.
-- Тёмное затемнение фото под текст: ухудшает цвет ягод, шаблонный приём.
-- Кнопку «пустой контур» как главный CTA: слабый акцент, главная кнопка должна быть заполненной.
+**Not taking**
+- The white 120 px header and the all-caps menu with wide tracking: looks like every "minimalist" brand.
+- A dark overlay on photos under text: dulls the color of the cherries and is a stock device.
+- An empty-outline button as the main CTA: a weak accent; the main button should be filled.
 
-## 5. Blue Bottle Coffee (bluebottlecoffee.com) — только по тексту страницы
+## 5. Blue Bottle Coffee (bluebottlecoffee.com), page text only
 
-**Берём**
-- **Метки на карточке**: Best Seller / New / Final Units — короткий статус партии, а не рекламная лента.
-- **Уровень обжарки словом** на карточке (Light / Medium / Dark): читается быстрее шкалы.
-- **Чёткая цена в долларах без копеек**: у нас целые рубли.
-- **Подписка и Bundle & Save**: идея наборов «из трёх» (в нашем каталоге — «дегустационный набор»).
+**Taking**
+- **Labels on the card:** Best Seller / New / Final Units. A short lot status, not an advertising ribbon.
+- **The roast level in a word** on the card (Light / Medium / Dark): reads faster than a scale.
+- **A clear price in whole dollars:** we use whole rubles.
+- **Subscription and Bundle & Save:** the idea of bundles of three (in our catalog, a "tasting set").
 
-**Не берём**
-- Каталог-«свалка»: кофе, чай, сиропы, стаканы в одной ленте. У нас только кофе и два аксессуара.
-- Маркетинговые названия вроде «Golden Hour»: цветочно-ягодные ярлыки вместо происхождения.
+**Not taking**
+- A catalog dump: coffee, tea, syrups and cups in one feed. We sell only coffee and two accessories.
+- Marketing names like "Golden Hour": floral-berry labels instead of origin.
 
-## 6. Coffee Collective (coffeecollective.dk) — только по тексту страницы
+## 6. Coffee Collective (coffeecollective.dk), page text only
 
-**Берём**
-- **Одна короткая фраза о вкусе на баннере**: «Sweet and expressive. Notes of pear cider, plum, and brown sugar». Образец конкретики вместо маркетинга.
-- **Вес в названии товара**: «250g» везде одинаково, нет двусмысленности.
-- **Раздельные разделы Filter / Espresso** в навигации.
-- **Цены с единицей веса**: 121–159 DKK за 250 g. Ориентир для нашего ценового коридора по ступеням (приведём в ₽).
+**Taking**
+- **One short taste phrase on the banner:** "Sweet and expressive. Notes of pear cider, plum, and brown sugar". A model of specifics over marketing.
+- **The weight in the product name:** "250g" everywhere in the same form, no ambiguity.
+- **Separate Filter / Espresso sections** in the navigation.
+- **Prices with a weight unit:** 121-159 DKK per 250 g. A benchmark for our price corridor by tier (converted to rubles).
 
-**Не берём**
-- Баннер вакансий и объявлений поверх шапки.
+**Not taking**
+- A banner of vacancies and announcements over the header.
 
 ---
 
-## Сводка: что берём в магазин
+## Summary: what goes into the shop
 
-| Элемент | Основа | Решение |
+| Element | Basis | Decision |
 |---|---|---|
-| Сетка каталога | Onyx, Square Mile | 4 колонки на 1440, 3 на 1024, 2 на 640 и ниже. Фото упаковки на ровной подложке |
-| Карточка каталога | Square Mile, Onyx | Название, происхождение и обработка, три ноты, цена «от», одна кнопка |
-| Фильтры | Onyx | Боковая колонка (десктоп), шторка снизу (моб.). Страна, обработка, профиль, помол |
-| Вкусовой профиль | Onyx, Tim Wendelboe | Три-четыре ноты словами + шкала «ярко — глубоко» (ось) + одно предложение |
-| Товар: структура | Tim Wendelboe | Фото слева, справа название → вкус одной фразой → вес → помол → кнопка с ценой; ниже аккордеоны |
-| Происхождение | Sey, Onyx | Ключ: значение, высота в м, дата урожая, прозрачная цена зелёного |
-| Рецепт заваривания | Onyx | Граммы, вода, помол, таймлайн заливов |
-| Типографика | Tim Wendelboe, Sey | Антиква для заголовков, гротеск для интерфейса. Другие шрифты, поддержка кириллицы |
-| Тон текстов | Sey, Coffee Collective | Факты вместо эпитетов, день обжарки и отправки |
+| Catalog grid | Onyx, Square Mile | 4 columns at 1440, 3 at 1024, 2 at 640 and below. Photo of the bag on an even backing |
+| Catalog card | Square Mile, Onyx | Name, origin and process, three notes, "from" price, one button |
+| Filters | Onyx | Side column (desktop), bottom sheet (mobile). Country, process, profile, grind |
+| Taste profile | Onyx, Tim Wendelboe | Three or four notes in words, a "bright - deep" scale (axis), one sentence |
+| Product structure | Tim Wendelboe | Photo on the left; on the right name, taste in one phrase, weight, grind, button with price; accordions below |
+| Origin | Sey, Onyx | Key: value, altitude in m, harvest date, transparent green price |
+| Brewing recipe | Onyx | Grams, water, grind, pour timeline |
+| Typography | Tim Wendelboe, Sey | Serif for headings, grotesque for the interface. Different fonts, Cyrillic support |
+| Copy tone | Sey, Coffee Collective | Facts instead of adjectives, roast and shipping day |
 
-## Сводка: чего избегаем во всех референсах
+## Summary: what to avoid across all references
 
-- Модалки при загрузке (Square Mile, Tim Wendelboe).
-- Капслок с широким трекингом в навигации и подписях.
-- Бегущие строки, чат-виджеты поверх интерфейса.
-- Затемнение фото под текст.
+- Modals on load (Square Mile, Tim Wendelboe).
+- All caps with wide tracking in navigation and labels.
+- Tickers and chat widgets over the interface.
+- Darkening photos under text.
