@@ -37,7 +37,7 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
   );
 }
 
-/** Честная заглушка вместо фото: показывает, какой кадр нужен. */
+/** An honest placeholder instead of a photo: shows which shot is needed. */
 export function PhotoSlot({ caption, className = "" }: { caption: string; className?: string }) {
   return (
     <figure className={className}>
@@ -48,9 +48,9 @@ export function PhotoSlot({ caption, className = "" }: { caption: string; classN
             "repeating-linear-gradient(135deg, transparent 0 11px, var(--color-line-soft) 11px 12px)",
         }}
         role="img"
-        aria-label={`Место под фотографию: ${caption}`}
+        aria-label={`Photo placeholder: ${caption}`}
       />
-      <figcaption className="mt-2 text-sm text-ash">Здесь будет фото: {caption}</figcaption>
+      <figcaption className="mt-2 text-sm text-ash">Photo to come: {caption}</figcaption>
     </figure>
   );
 }

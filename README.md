@@ -1,19 +1,20 @@
 # Vetka Coffee Roasters
 
-Демо-магазин небольшого обжарщика specialty-кофе. Бренд, цены, партии и адрес вымышлены, оплата не подключена. Проект для портфолио: выглядит и работает как живой магазин, но заказ не отправляется.
+A demo store for a small specialty coffee roaster. The brand, prices, lots and address are fictional, and payment is not connected. A portfolio project: it looks and behaves like a live store, but no order is sent.
 
-**Живой сайт:** https://vetka-coffee.vercel.app
+**Live site:** https://vetka-coffee.vercel.app
 
-## Стек
+## Stack
 
 - Next.js 16 (App Router), TypeScript, Tailwind CSS 4
-- Каталог в JSON (`data/products.json`, 14 позиций), бэкенда нет
-- Корзина в `localStorage` (`lib/cart.ts`, `useSyncExternalStore`, синхронизация между вкладками)
-- Иконки: только Lucide
-- Шрифты: Literata (заголовки, текст) и Golos Text (интерфейс, цены), оба с кириллицей, через `next/font`
-- Страницы статически генерируются, деплой на Vercel без настроек
+- Catalog in JSON (`data/products.json`, 14 items), no backend
+- Cart in `localStorage` (`lib/cart.ts`, `useSyncExternalStore`, synced across tabs)
+- Icons: Lucide only
+- Fonts: Literata (headings, body text) and Golos Text (interface, prices) via `next/font`
+- Pages are statically generated; deploys to Vercel with default settings
+- All copy is in English; prices are in US dollars, formatted with `Intl` (`en-US`)
 
-## Запуск
+## Running
 
 ```bash
 npm install
@@ -21,86 +22,86 @@ npm run dev        # http://localhost:3000
 npm run build && npm run start
 ```
 
-Деплой: импортировать репозиторий в Vercel, настройки по умолчанию.
+Deploy: import the repository into Vercel with default settings.
 
-## Страницы
+## Pages
 
-| Путь | Что там |
+| Path | What is there |
 |---|---|
-| `/` | Заголовок, таблица «Сейчас в обжарке», цифры обжарки, прозрачность цены |
-| `/catalog` | Фильтры: страна, обработка, вкус, помол. Сортировка, счётчики по каждому значению |
-| `/catalog/[slug]` | Вес и помол, шкала вкуса, таблица происхождения, рецепт, аккордеоны, похожие партии |
-| `/cart` | Количество, удаление, доставка (бесплатно от 3 500 ₽), итог |
-| `/about` | Обжарка, закупка зерна, из чего складывается цена |
-| `/delivery` | График обжарки и отправки, FAQ из 8 вопросов |
+| `/` | Headline, the "Roasting now" table, roasting numbers, price transparency |
+| `/catalog` | Filters: country, process, flavor, grind. Sorting, counters for every value |
+| `/catalog/[slug]` | Weight and grind, taste scale, origin table, recipe, accordions, similar lots |
+| `/cart` | Quantity, removal, shipping (free from $60), total |
+| `/about` | Roasting, sourcing, what makes up the price |
+| `/delivery` | Roasting and shipping schedule, FAQ with 8 questions |
 
-## Скриншоты
+## Screenshots
 
-Папка [`docs/shots`](docs/shots): 375, 768 и 1440 px для главной, каталога, товара, «О нас», доставки и корзины.
+Folder [`docs/shots`](docs/shots): 375, 768 and 1440 px for the home page, catalog, product, About, delivery and cart. The screenshots were taken before the English translation, so they may still show the earlier Russian interface.
 
 | 1440 | 375 |
 |---|---|
-| ![Главная](docs/shots/home-1440.png) | ![Каталог](docs/shots/catalog-375.png) |
-| ![Товар](docs/shots/product-1440.png) | ![Корзина](docs/shots/cart-375.png) |
+| ![Home](docs/shots/home-1440.png) | ![Catalog](docs/shots/catalog-375.png) |
+| ![Product](docs/shots/product-1440.png) | ![Cart](docs/shots/cart-375.png) |
 
-## Проверки
+## Checks
 
-Lighthouse (Chrome, продакшн-сборка, локально):
+Lighthouse (Chrome, production build, local):
 
-| Страница | Профиль | Performance | Accessibility | Best practices | SEO |
+| Page | Profile | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Главная | mobile | 100 | 100 | 100 | 100 |
-| Главная | desktop | 100 | 100 | 100 | 100 |
-| Обжарка (с фото) | mobile | 100 | 100 | 100 | 100 |
-| Товар (с фото) | mobile | 100 | 100 | 100 | 100 |
-| Каталог | mobile | 100 | 100 | 100 | 100 |
+| Home | mobile | 100 | 100 | 100 | 100 |
+| Home | desktop | 100 | 100 | 100 | 100 |
+| Roasting (with photo) | mobile | 100 | 100 | 100 | 100 |
+| Product (with photo) | mobile | 100 | 100 | 100 | 100 |
+| Catalog | mobile | 100 | 100 | 100 | 100 |
 
-Результат на локальном сервере выше, чем будет у реального хостинга с сетью: LCP на Vercel стоит перемерить после деплоя. `npm run lint`, `tsc --noEmit` и `npm run build` проходят. Горизонтального переполнения нет на 375, 768 и 1440.
+Results on a local server are higher than a real host with a network will give: re-measure LCP on Vercel after deploying. `npm run lint`, `tsc --noEmit` and `npm run build` pass. There is no horizontal overflow at 375, 768 and 1440.
 
-## Что взято из референсов
+## What was taken from the references
 
-Подробно в [`docs/REFERENCES.md`](docs/REFERENCES.md), дизайн-система в [`docs/DESIGN.md`](docs/DESIGN.md). Тексты, логотипы и фото не копировались, только принципы.
+Details in [`docs/REFERENCES.md`](docs/REFERENCES.md), the design system in [`docs/DESIGN.md`](docs/DESIGN.md). Texts, logos and photos were not copied, only principles.
 
-- **Onyx Coffee Lab**: ноты вкуса в карточке каталога, шкала вкуса как ось, фильтры по признакам кофе, рецепт с таймлайном заливов.
-- **Square Mile**: структура карточки (название, ноты, происхождение, цена, одна кнопка), переключатель фильтр/эспрессо, блок «ключ: значение».
-- **Tim Wendelboe**: структура страницы товара, одно предложение о вкусе, аккордеоны, дата урожая в характеристиках.
-- **Sey**: высота и сорт как цифры, прозрачная закупочная цена, график обжарки и отправки.
-- **Blue Bottle, Coffee Collective**: метки партии («Новый урожай»), уровень обжарки словом, вес в названии. Эти два сайта смотрел только по тексту страниц.
+- **Onyx Coffee Lab**: flavor notes in the catalog card, the taste scale as an axis, filters by coffee attributes, a recipe with a pour timeline.
+- **Square Mile**: card structure (name, notes, origin, price, one button), the filter/espresso switch, the "key: value" block.
+- **Tim Wendelboe**: product page structure, one sentence about flavor, accordions, harvest date in the specifications.
+- **Sey**: altitude and variety as numbers, a transparent purchase price, a roasting and shipping schedule.
+- **Blue Bottle, Coffee Collective**: lot labels ("New harvest"), roast level as a word, weight in the name. These two sites were reviewed from page text only.
 
-Чего сознательно нет: модалок при загрузке, капслока с большим трекингом, бегущих строк, затемнения фото под текст.
+Deliberately absent: modals on load, all-caps with wide tracking, marquees, darkening photos under text.
 
-## Самооценка: где слабее референсов
+## Self-assessment: where it is weaker than the references
 
-Честный список после скриншотов и проверки.
+An honest list after screenshots and review.
 
-1. **Фото иллюстративные, не наши.** Четыре кадра с Unsplash показывают ягоды, обжарку, сушку и заварку, но сняты не в Vetka, и на сайте это сказано в подписях. Реального фото упаковок и обжарочной нет: упаковки нарисованы в SVG. У Onyx, Sey и Wendelboe фото собственные, и это заметно сильнее.
-2. **Упаковки однотипны.** Один силуэт и одна раскладка этикетки на 14 позиций. У Onyx и Square Mile упаковка работает как отличительный знак линейки.
-3. **Оформление заказа не реализовано.** Кнопка «Оформить заказ» показывает пояснение, что это демо. Нет формы адреса, расчёта по городу, промокодов.
-4. **Нет поиска и вывода «Нет в наличии».** Каталог статичный, все партии всегда доступны.
-5. **Нет подписки** (есть у всех референсов).
+1. **The photos are illustrative, not ours.** Four Unsplash shots show cherries, roasting, drying and brewing, but they were not taken at Vetka, and the captions on the site say so. There is no real photo of the packaging or the roastery: the bags are drawn in SVG. Onyx, Sey and Wendelboe use their own photos, and it shows.
+2. **The bags are uniform.** One silhouette and one label layout across 14 items. At Onyx and Square Mile the packaging works as a distinguishing mark of the range.
+3. **Checkout is not implemented.** The "Place order" button shows a note that this is a demo. There is no address form, no city-based calculation, no promo codes.
+4. **No search and no "Out of stock" state.** The catalog is static and every lot is always available.
+5. **No subscription** (all the references have one).
 
-Что уже исправлено по итогам скриншотов: каталог на 375 px сократился с 10 981 до 5 298 px (две колонки вместо одной), заголовок главной уменьшен с пяти строк до четырёх, колонки списка «Сейчас в обжарке» выровнены, у ссылок-картинок в каталоге убран дубль доступного имени, иерархия заголовков исправлена.
+What was already fixed after the screenshots: the catalog at 375 px shrank from 10,981 to 5,298 px (two columns instead of one), the home headline went from five lines to four, the columns of the "Roasting now" list were aligned, the duplicate accessible name on image links in the catalog was removed, and the heading hierarchy was corrected.
 
-## Фото и лицензии
+## Photos and licenses
 
-Все фото с Unsplash, лицензия [Unsplash License](https://unsplash.com/license): бесплатно, в том числе в коммерческих проектах, указание автора не обязательно, но мы его указываем. На каждой странице у снимка стоит подпись со ссылкой на автора и источник. Страницы и тип лицензии («Free to use», не Unsplash+) проверены в браузере 17.12.2026.
+All photos are from Unsplash under the [Unsplash License](https://unsplash.com/license): free, including commercial projects; credit is not required, but we give it. On every page the photo carries a caption linking to the author and the source. The pages and the license type ("Free to use", not Unsplash+) were checked in a browser on December 17, 2026.
 
-| Файл | Где используется | Автор | Источник |
+| File | Where it is used | Author | Source |
 |---|---|---|---|
-| `public/photos/cherries.jpg` | Главная, блок про цену | Sara Hobbs | [страница фото](https://unsplash.com/photos/red-coffee-cherries-on-branch-dWUOvA4I6IE) |
-| `public/photos/roaster.jpg` | «Обжарка», раздел про обжарку | Ichsan Chairul | [страница фото](https://unsplash.com/photos/freshly-roasted-coffee-beans-in-a-roaster-machine-iwcZmTKFo0w) |
-| `public/photos/drying.jpg` | «Обжарка», раздел про зерно | Trevin Jensen | [страница фото](https://unsplash.com/photos/man-raking-coffee-beans-on-drying-mats-s-PiaFydfRU) |
-| `public/photos/v60.jpg` | Страница товара, рецепт для фильтра | Faris Ristiansyah | [страница фото](https://unsplash.com/photos/coffee-brewing-in-glass-dripper-PUIAoHZzg5Q) |
+| `public/photos/cherries.jpg` | Home, the price block | Sara Hobbs | [photo page](https://unsplash.com/photos/red-coffee-cherries-on-branch-dWUOvA4I6IE) |
+| `public/photos/roaster.jpg` | Roasting, the roasting section | Ichsan Chairul | [photo page](https://unsplash.com/photos/freshly-roasted-coffee-beans-in-a-roaster-machine-iwcZmTKFo0w) |
+| `public/photos/drying.jpg` | Roasting, the beans section | Trevin Jensen | [photo page](https://unsplash.com/photos/man-raking-coffee-beans-on-drying-mats-s-PiaFydfRU) |
+| `public/photos/v60.jpg` | Product page, the filter recipe | Faris Ristiansyah | [photo page](https://unsplash.com/photos/coffee-brewing-in-glass-dripper-PUIAoHZzg5Q) |
 
-Файлы сохранены шириной 1600 px, Next.js отдаёт их в AVIF/WebP нужного размера. Метаданные и подписи лежат в `lib/photos.ts`. Место съёмки известно только для кадров 1 и 2 (Да Лат, Вьетнам; кофейня в Макассаре, Индонезия), поэтому в подписях место не указано, чтобы не выдавать кадр за станцию из каталога.
+Files are saved at 1600 px width, and Next.js serves them as AVIF/WebP at the right size. Metadata and captions live in `lib/photos.ts`. The location is known only for shots 1 and 2 (Da Lat, Vietnam; a coffee shop in Makassar, Indonesia), so the captions do not name a place, to avoid passing a shot off as a station from the catalog.
 
-## Структура
+## Structure
 
 ```
-app/            страницы (/, catalog, catalog/[slug], cart, about, delivery)
-components/     Bag (SVG-упаковка), TasteScale, Photo, ProductCard, CatalogClient, PurchasePanel, CartView
+app/            pages (/, catalog, catalog/[slug], cart, about, delivery)
+components/     Bag (SVG packaging), TasteScale, Photo, ProductCard, CatalogClient, PurchasePanel, CartView
 data/           products.json
-public/photos/  фото с Unsplash
-lib/            catalog.ts (типы, цены, рецепт), cart.ts (корзина в localStorage), photos.ts (фото и авторы)
-docs/           REFERENCES.md, DESIGN.md, скриншоты референсов и сайта
+public/photos/  Unsplash photos
+lib/            catalog.ts (types, prices, recipe), cart.ts (cart in localStorage), photos.ts (photos and authors)
+docs/           REFERENCES.md, DESIGN.md, reference and site screenshots
 ```

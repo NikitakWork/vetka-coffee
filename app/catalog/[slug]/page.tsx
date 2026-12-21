@@ -16,7 +16,7 @@ import {
   PROFILE_COLOR,
   PROFILE_LABEL,
   products,
-  rub,
+  usd,
   TYPE_LABEL,
 } from "@/lib/catalog";
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/catalog/[slug]">)
   if (!p) return {};
   return {
     title: `${p.name}, ${p.country}`,
-    description: `${p.name}: ${p.notes.join(", ")}. ${p.process}, ${p.altitude} м, урожай ${p.harvest.toLowerCase()}. От ${rub(p.price250)} за 250 г.`,
+    description: `${p.name}: ${p.notes.join(", ")}. ${p.process}, ${p.altitude} m, harvest ${p.harvest}. From ${usd(p.price250)} per 250 g.`,
   };
 }
 
@@ -46,9 +46,9 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
   return (
     <>
       <div className={`${container} pt-6`}>
-        <nav aria-label="Хлебные крошки" className="text-sm text-ash">
+        <nav aria-label="Breadcrumb" className="text-sm text-ash">
           <Link href="/catalog" className="underline underline-offset-4">
-            Кофе
+            Coffee
           </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{p.name}</span>
@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
               <TasteScale value={p.brightness} />
             </div>
             <p className="mt-3 text-sm text-ash">
-              {PROFILE_LABEL[p.profile]}, чашка {brightnessLabel(p.brightness)}. Обжарка: {p.roast.toLowerCase()}.
+              {PROFILE_LABEL[p.profile]}, {brightnessLabel(p.brightness)} cup. Roast: {p.roast.toLowerCase()}.
             </p>
           </div>
 
@@ -88,9 +88,9 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
             <PurchasePanel product={p} />
           </div>
           <p className="mt-6 border-t border-line-soft pt-4 text-sm text-ash">
-            Обжарим в ближайший вторник или пятницу и отправим на следующий день. Подробнее в{" "}
+            We will roast on the next Tuesday or Friday and ship the day after. More in the{" "}
             <Link href="/delivery" className="underline underline-offset-4">
-              условиях доставки
+              delivery terms
             </Link>
             .
           </p>
@@ -100,34 +100,34 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
       <section className={`${container} grid gap-10 py-10 lg:grid-cols-[5fr_7fr] lg:gap-16`} aria-labelledby="about-coffee">
         <div>
           <h2 id="about-coffee" className="mb-5 text-3xl">
-            О кофе
+            About this coffee
           </h2>
           <Facts
             rows={[
-              ["Страна", p.country],
-              ["Регион", p.region],
-              ["Производитель", p.producer],
-              ["Высота", `${p.altitude} м`],
-              ["Сорт", p.variety],
-              ["Обработка", p.process],
-              ["Обжарка", p.roast],
-              ["Тип", TYPE_LABEL[p.type]],
-              ["Урожай", p.harvest],
+              ["Country", p.country],
+              ["Region", p.region],
+              ["Producer", p.producer],
+              ["Altitude", `${p.altitude} m`],
+              ["Variety", p.variety],
+              ["Process", p.process],
+              ["Roast", p.roast],
+              ["Type", TYPE_LABEL[p.type]],
+              ["Harvest", p.harvest],
             ]}
           />
         </div>
         <div className="self-start border-t border-espresso/80">
-          <Accordion title="Как произведён" open>
+          <Accordion title="How it was produced" open>
             <p className="prose-serif">{p.story}</p>
           </Accordion>
-          <Accordion title="Сколько мы заплатили за зелёный кофе">
+          <Accordion title="What we paid for the green coffee">
             <p>
-              <span className="tnum font-medium">{rub(p.greenPerKg)}</span> за килограмм зелёного зерна, цена экспортёру. В жареном виде кофе стоит дороже: при обжарке зерно теряет около 16% веса, а ещё в цене обжарка, упаковка, доставка и работа команды. Цена за килограмм жареного у нас сейчас {rub(p.price250 * 4)}.
+              <span className="tnum font-medium">{usd(p.greenPerKg)}</span> per kilogram of green beans, the price paid to the exporter. Roasted coffee costs more: beans lose about 16% of their weight in the roaster, and the price also covers roasting, packaging, shipping and the team’s work. Our price per kilogram of roasted coffee is currently {usd(p.price250 * 4)}.
             </p>
           </Accordion>
-          <Accordion title="Как хранить">
+          <Accordion title="How to store it">
             <p>
-              В закрытом пакете, вдали от плиты и света. Открытый пакет лучше выпить за 3–4 недели. В холодильник и морозилку не убирайте: зерно впитывает запахи и влагу.
+              Keep it in the sealed bag, away from the stove and light. Drink an opened bag within 3–4 weeks. Do not put it in the fridge or freezer: the beans absorb odors and moisture.
             </p>
           </Accordion>
         </div>
@@ -135,7 +135,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
 
       <section className={`${container} py-10`} aria-labelledby="recipe">
         <h2 id="recipe" className="mb-6 text-3xl">
-          Рецепт: {espresso ? "эспрессо" : "воронка V60"}
+          Recipe: {espresso ? "espresso" : "V60 pour-over"}
         </h2>
         <div className={`grid gap-10 lg:gap-12 ${espresso ? "lg:grid-cols-2" : "lg:grid-cols-[260px_1fr_1fr]"}`}>
           {!espresso && (
@@ -145,25 +145,25 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
             rows={
               espresso
                 ? [
-                    ["Кофе", `${p.recipe.dose} г`],
-                    ["Выход", `${p.recipe.water} г напитка`],
-                    ["Температура", `${p.recipe.temp} °C`],
-                    ["Помол", p.recipe.grind],
-                    ["Время", `${p.recipe.time}`],
+                    ["Coffee", `${p.recipe.dose} g`],
+                    ["Yield", `${p.recipe.water} g of drink`],
+                    ["Temperature", `${p.recipe.temp} °C`],
+                    ["Grind", p.recipe.grind],
+                    ["Time", `${p.recipe.time}`],
                   ]
                 : [
-                    ["Кофе", `${p.recipe.dose} г`],
-                    ["Вода", `${p.recipe.water} г`],
-                    ["Температура", `${p.recipe.temp} °C`],
-                    ["Помол", p.recipe.grind],
-                    ["Общее время", p.recipe.time],
+                    ["Coffee", `${p.recipe.dose} g`],
+                    ["Water", `${p.recipe.water} g`],
+                    ["Temperature", `${p.recipe.temp} °C`],
+                    ["Grind", p.recipe.grind],
+                    ["Total time", p.recipe.time],
                   ]
             }
           />
           <div>
             {espresso ? (
               <p className="prose-serif">
-                Начните с этой настройки и подстраивайте помол: если выход идёт быстрее {p.recipe.time.replace("0:", "")} секунд, мелите тоньше, если медленнее, грубее. Чашка с кислинкой, как у недозрелой ягоды, значит, экстракция недостаточна.
+                Start with this setting and adjust the grind: if the shot runs faster than {p.recipe.time.replace("0:", "")} seconds, grind finer; if slower, grind coarser. A cup with a sourness like an unripe berry means the extraction is too low.
               </p>
             ) : (
               <ol className="border-t border-line-soft">
@@ -171,12 +171,12 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
                   <li key={s.time} className="grid grid-cols-[4rem_1fr_auto] gap-4 border-b border-line-soft py-3">
                     <span className="tnum text-ash">{s.time}</span>
                     <span>{s.action}</span>
-                    <span className="tnum">до {s.to} г</span>
+                    <span className="tnum">to {s.to} g</span>
                   </li>
                 ))}
                 <li className="grid grid-cols-[4rem_1fr_auto] gap-4 border-b border-line-soft py-3">
                   <span className="tnum text-ash">{p.recipe.time}</span>
-                  <span>Слив закончен</span>
+                  <span>Drawdown finished</span>
                   <span />
                 </li>
               </ol>
@@ -188,7 +188,7 @@ export default async function ProductPage({ params }: PageProps<"/catalog/[slug]
       {related.length > 0 && (
         <section className={`${container} py-12`} aria-labelledby="related">
           <h2 id="related" className="mb-8 text-3xl">
-            Похожие по вкусу
+            Similar in flavor
           </h2>
           <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-6 lg:grid-cols-3">
             {related.map((r) => (

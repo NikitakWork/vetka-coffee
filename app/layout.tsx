@@ -6,35 +6,35 @@ import { Footer } from "@/components/Footer";
 
 const literata = Literata({
   variable: "--font-literata",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   axes: ["opsz"],
   display: "swap",
 });
 
 const golos = Golos_Text({
   variable: "--font-golos",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Vetka Coffee Roasters: свежеобжаренный кофе из Санкт-Петербурга",
+    default: "Vetka Coffee Roasters: freshly roasted coffee from Brookhaven",
     template: "%s | Vetka",
   },
   description:
-    "Небольшая обжарочная в Санкт-Петербурге. Эфиопия, Кения, Колумбия: партии по 12–60 мешков, обжарка по вторникам и пятницам, отправка на следующий день.",
+    "A small roastery in Brookhaven. Ethiopia, Kenya, Colombia: lots of 12–60 bags, roasted on Tuesdays and Fridays, shipped the next day.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${literata.variable} ${golos.variable}`}>
+    <html lang="en" className={`${literata.variable} ${golos.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-espresso focus:px-4 focus:py-2 focus:text-card"
         >
-          К содержимому
+          Skip to content
         </a>
         <Header />
         <main id="main" className="flex-1">

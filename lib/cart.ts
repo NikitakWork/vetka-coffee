@@ -10,9 +10,9 @@ export interface CartLine {
   qty: number;
 }
 
-const KEY = "vetka-cart-v1";
-export const FREE_SHIPPING_FROM = 3500;
-export const SHIPPING_COST = 350;
+const KEY = "vetka-cart-v2";
+export const FREE_SHIPPING_FROM = 60;
+export const SHIPPING_COST = 6;
 
 const EMPTY: CartLine[] = [];
 let lines: CartLine[] = EMPTY;
@@ -30,7 +30,7 @@ function read(): CartLine[] {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "[]");
     if (!Array.isArray(parsed)) return EMPTY;
-    // отбрасываем строки, которых больше нет в каталоге
+    // drop lines that are no longer in the catalog
     return parsed.filter(
       (l: CartLine) => getProduct(l.slug) && l.qty > 0 && (l.weight === "250" || l.weight === "1000"),
     );
@@ -44,7 +44,7 @@ function save(next: CartLine[]) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
-    /* приватный режим или переполнение: корзина живёт до перезагрузки */
+    /* private mode or quota exceeded: the cart lives until reload */
   }
   emit();
 }
@@ -62,7 +62,7 @@ function subscribe(cb: () => void) {
     }
   };
   window.addEventListener("storage", onStorage);
-  // подписка произошла после первого рендера: сообщаем о загруженных данных
+  // subscription happens after the first render: notify about the loaded data
   queueMicrotask(cb);
   return () => {
     listeners.delete(cb);

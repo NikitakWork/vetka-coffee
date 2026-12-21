@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { PhotoInfo } from "@/lib/photos";
 
-/** Фото с обязательной подписью об авторе и источнике. */
+/** A photo with a required credit line for the author and source. */
 export function Photo({
   photo,
   aspect = "aspect-[4/3]",
@@ -33,7 +33,7 @@ export function Photo({
         />
       </div>
       <figcaption className="mt-2 text-sm text-ash">
-        {note ? `${note} ` : ""}Фото:{" "}
+        {note ? `${note} ` : ""}Photo:{" "}
         <a href={photo.authorUrl} className="underline underline-offset-4" rel="noopener">
           {photo.author}
         </a>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PROFILE_COLOR, rub, TYPE_LABEL, type Product } from "@/lib/catalog";
+import { PROFILE_COLOR, usd, TYPE_LABEL, type Product } from "@/lib/catalog";
 import { Bag } from "./Bag";
 import { QuickAdd } from "./QuickAdd";
 import { TasteScale } from "./TasteScale";
@@ -44,7 +44,7 @@ export function ProductCard({ product: p, level = 3 }: { product: Product; level
           <TasteScale value={p.brightness} size="sm" />
         </div>
         <p className="tnum mt-4 text-base">
-          от {rub(p.price250)} <span className="text-sm text-ash">/ 250 г</span>
+          from {usd(p.price250)} <span className="text-sm text-ash">/ 250 g</span>
         </p>
         <div className="mt-auto pt-3">
           <QuickAdd product={p} />

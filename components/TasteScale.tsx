@@ -1,6 +1,6 @@
 import { brightnessLabel } from "@/lib/catalog";
 
-/** Шкала вкуса: от глубокой, шоколадной чашки к яркой, фруктовой. */
+/** Taste scale: from a deep, chocolatey cup to a bright, fruity one. */
 export function TasteScale({ value, size = "md" }: { value: number; size?: "sm" | "md" }) {
   const label = brightnessLabel(value);
   const big = size === "md";
@@ -8,7 +8,7 @@ export function TasteScale({ value, size = "md" }: { value: number; size?: "sm" 
     <div>
       <div
         role="img"
-        aria-label={`Профиль чашки: ${label}, ${value} из 100, где 0 это глубокая и шоколадная, 100 это яркая и фруктовая`}
+        aria-label={`Cup profile: ${label}, ${value} out of 100, where 0 is deep and chocolatey and 100 is bright and fruity`}
         className="relative"
         style={{ height: big ? 20 : 12 }}
       >
@@ -33,8 +33,8 @@ export function TasteScale({ value, size = "md" }: { value: number; size?: "sm" 
         className={`mt-1.5 flex justify-between text-ash ${big ? "text-sm" : "text-xs"}`}
         aria-hidden="true"
       >
-        <span>глубокая</span>
-        <span>яркая</span>
+        <span>deep</span>
+        <span>bright</span>
       </div>
     </div>
   );

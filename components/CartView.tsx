@@ -12,7 +12,7 @@ import {
   setQty,
   useCart,
 } from "@/lib/cart";
-import { getProduct, priceFor, rub } from "@/lib/catalog";
+import { getProduct, priceFor, usd } from "@/lib/catalog";
 import { Bag } from "./Bag";
 import { btnPrimary, btnSecondary } from "./ui";
 
@@ -24,16 +24,16 @@ export function CartView() {
   if (ordered) {
     return (
       <div className="border border-line-soft bg-card p-8">
-        <h2 className="text-2xl">Это демо-магазин, заказ не отправлен</h2>
+        <h2 className="text-2xl">This is a demo store, the order was not sent</h2>
         <p className="mt-3 max-w-[56ch] text-ash">
-          Оплата и приём заказов здесь не подключены: сайт сделан для портфолио, а бренд вымышлен. Корзина осталась в вашем браузере.
+          Payment and order handling are not connected here: the site was built for a portfolio and the brand is fictional. Your cart stays in your browser.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" className={btnSecondary} onClick={() => setOrdered(false)}>
-            Вернуться к корзине
+            Back to cart
           </button>
           <Link href="/catalog" className={btnPrimary}>
-            В каталог
+            To the catalog
           </Link>
         </div>
       </div>
@@ -43,12 +43,12 @@ export function CartView() {
   if (lines.length === 0) {
     return (
       <div className="border border-line-soft bg-card p-8">
-        <p className="font-serif text-2xl">В корзине пусто</p>
+        <p className="font-serif text-2xl">Your cart is empty</p>
         <p className="mt-2 max-w-[48ch] text-ash">
-          Начните с кофе для фильтра или эспрессо: у каждой партии указана высота, обработка и дата урожая.
+          Start with a filter or espresso coffee: every lot lists its altitude, process and harvest date.
         </p>
         <Link href="/catalog" className={`${btnPrimary} mt-6`}>
-          Выбрать кофе
+          Choose coffee
         </Link>
       </div>
     );
@@ -60,7 +60,7 @@ export function CartView() {
     <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
       <section aria-labelledby="cart-lines">
         <h2 id="cart-lines" className="sr-only">
-          Товары в корзине
+          Items in cart
         </h2>
         <ul className="divide-y divide-line-soft border-y border-line-soft">
           {lines.map((l) => {
@@ -77,16 +77,16 @@ export function CartView() {
                     </Link>
                   </h3>
                   <p className="mt-1 text-sm text-ash">
-                    {l.weight === "250" ? "250 г" : "1 кг"}, помол: {l.grind.toLowerCase()}
+                    {l.weight === "250" ? "250 g" : "1 kg"}, grind: {l.grind.toLowerCase()}
                   </p>
-                  <p className="tnum mt-1 text-sm text-ash">{rub(priceFor(p, l.weight))} за пакет</p>
+                  <p className="tnum mt-1 text-sm text-ash">{usd(priceFor(p, l.weight))} per bag</p>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
-                    <div className="inline-flex items-center border border-line bg-card" role="group" aria-label={`Количество: ${p.name}`}>
+                    <div className="inline-flex items-center border border-line bg-card" role="group" aria-label={`Quantity: ${p.name}`}>
                       <button
                         type="button"
                         className="inline-flex h-11 w-11 items-center justify-center hover:bg-paper"
                         onClick={() => setQty(l, l.qty - 1)}
-                        aria-label="Уменьшить количество"
+                        aria-label="Decrease quantity"
                       >
                         <Minus size={16} aria-hidden="true" />
                       </button>
@@ -97,7 +97,7 @@ export function CartView() {
                         type="button"
                         className="inline-flex h-11 w-11 items-center justify-center hover:bg-paper"
                         onClick={() => setQty(l, l.qty + 1)}
-                        aria-label="Увеличить количество"
+                        aria-label="Increase quantity"
                       >
                         <Plus size={16} aria-hidden="true" />
                       </button>
@@ -107,51 +107,51 @@ export function CartView() {
                       onClick={() => removeLine(l)}
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ash underline underline-offset-4 hover:text-espresso"
                     >
-                      <Trash2 size={16} aria-hidden="true" /> Убрать
+                      <Trash2 size={16} aria-hidden="true" /> Remove
                       <span className="sr-only">: {p.name}</span>
                     </button>
                   </div>
                 </div>
-                <p className="tnum col-start-2 text-lg sm:col-start-auto sm:text-right">{rub(lineTotal(l))}</p>
+                <p className="tnum col-start-2 text-lg sm:col-start-auto sm:text-right">{usd(lineTotal(l))}</p>
               </li>
             );
           })}
         </ul>
         <button type="button" onClick={clearCart} className="mt-4 inline-flex min-h-11 items-center text-sm text-ash underline underline-offset-4 hover:text-espresso">
-          Очистить корзину
+          Clear cart
         </button>
       </section>
 
       <aside aria-labelledby="summary" className="self-start bg-card p-6">
         <h2 id="summary" className="text-xl">
-          Итого
+          Order summary
         </h2>
         <dl className="tnum mt-4 space-y-2 text-base">
           <div className="flex justify-between">
-            <dt>Пакетов: {count}</dt>
-            <dd>{rub(subtotal)}</dd>
+            <dt>Bags: {count}</dt>
+            <dd>{usd(subtotal)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt>Доставка</dt>
-            <dd>{shipping === 0 ? "бесплатно" : rub(shipping)}</dd>
+            <dt>Shipping</dt>
+            <dd>{shipping === 0 ? "free" : usd(shipping)}</dd>
           </div>
           <div className="flex justify-between border-t border-line-soft pt-3 text-lg font-medium">
-            <dt>К оплате</dt>
-            <dd>{rub(total)}</dd>
+            <dt>Total due</dt>
+            <dd>{usd(total)}</dd>
           </div>
         </dl>
         <p className="mt-4 text-sm text-ash">
           {left > 0
-            ? `До бесплатной доставки не хватает ${rub(left)}.`
-            : "Доставка по России бесплатна от 3 500 ₽."}
+            ? `${usd(left)} more for free shipping.`
+            : `Shipping is free on orders from ${usd(FREE_SHIPPING_FROM)}.`}
         </p>
         <button type="button" className={`${btnPrimary} mt-5 w-full`} onClick={() => setOrdered(true)}>
-          Оформить заказ
+          Place order
         </button>
         <p className="mt-3 text-sm text-ash">
-          Сроки и стоимость подробно на странице{" "}
+          Delivery times and costs are explained on the{" "}
           <Link href="/delivery" className="underline underline-offset-4">
-            доставки
+            delivery page
           </Link>
           .
         </p>

@@ -8,34 +8,34 @@ export function Footer() {
         <div className="md:col-span-1">
           <p className="font-serif text-2xl">Vetka</p>
           <p className="mt-3 max-w-[28ch] text-sm text-[#d7d2c8]">
-            Обжарочная в Санкт-Петербурге. Партии по 6–9 кг, обжарка по вторникам и пятницам.
+            A roastery in Brookhaven. Batches of 6–9 kg, roasted on Tuesdays and Fridays.
           </p>
         </div>
         <div>
-          <p className="font-serif text-lg">Магазин</p>
+          <p className="font-serif text-lg">Shop</p>
           <ul className="mt-3 space-y-1 text-sm">
-            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/catalog">Весь кофе</Link></li>
-            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/cart">Корзина</Link></li>
-            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/delivery">Доставка и оплата</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/catalog">All coffee</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/cart">Cart</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/delivery">Delivery and payment</Link></li>
           </ul>
         </div>
         <div>
-          <p className="font-serif text-lg">Обжарочная</p>
+          <p className="font-serif text-lg">Roastery</p>
           <ul className="mt-3 space-y-1 text-sm">
-            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/about">Как мы обжариваем</Link></li>
-            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/about#price">Откуда цена</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/about">How we roast</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/about#price">Where the price comes from</Link></li>
           </ul>
         </div>
         <div>
-          <p className="font-serif text-lg">Выдача заказов</p>
+          <p className="font-serif text-lg">Order pickup</p>
           <p className="mt-3 text-sm text-[#d7d2c8]">
-            Пн–пт, 10:00–18:00. Адрес вымышленный: это учебный проект, заказы не принимаются.
+            Mon–Fri, 10 a.m.–6 p.m. The address is fictional: this is a practice project and no orders are accepted.
           </p>
         </div>
       </div>
       <div className="border-t border-[#4a3b33]">
         <p className={`${container} py-4 text-xs text-[#d7d2c8]`}>
-          Демо-магазин для портфолио. Бренд, цены и товары вымышлены, оплата не подключена.
+          Demo store for a portfolio. The brand, prices and products are fictional; payment is not connected.
         </p>
       </div>
     </footer>

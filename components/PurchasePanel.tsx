@@ -7,7 +7,7 @@ import { addLine } from "@/lib/cart";
 import {
   grindsFor,
   priceFor,
-  rub,
+  usd,
   WEIGHTS,
   type Grind,
   type Product,
@@ -55,7 +55,7 @@ function Choice<T extends string>({
 export function PurchasePanel({ product }: { product: Product }) {
   const grinds = grindsFor(product.type);
   const [weight, setWeight] = useState<WeightId>("250");
-  const [grind, setGrind] = useState<Grind>("Зерно");
+  const [grind, setGrind] = useState<Grind>("Whole bean");
   const [added, setAdded] = useState(false);
   const price = priceFor(product, weight);
   const perKg = Math.round(price / (weight === "250" ? 0.25 : 1));
@@ -70,7 +70,7 @@ export function PurchasePanel({ product }: { product: Product }) {
       }}
     >
       <Choice
-        legend="Вес"
+        legend="Weight"
         name="weight"
         options={WEIGHTS.map((w) => ({ id: w.id, label: w.label }))}
         value={weight}
@@ -80,7 +80,7 @@ export function PurchasePanel({ product }: { product: Product }) {
         }}
       />
       <Choice
-        legend="Помол"
+        legend="Grind"
         name="grind"
         options={grinds.map((g) => ({ id: g, label: g }))}
         value={grind}
@@ -91,18 +91,18 @@ export function PurchasePanel({ product }: { product: Product }) {
       />
       <div>
         <button type="submit" className={`${btnPrimary} w-full text-lg sm:w-auto sm:min-w-72`}>
-          В корзину, <span className="tnum">{rub(price)}</span>
+          Add to cart, <span className="tnum">{usd(price)}</span>
         </button>
         <p className="tnum mt-2 text-sm text-ash">
-          {rub(perKg)} за килограмм{weight === "1000" ? ", на 15% дешевле, чем четыре пакета по 250 г" : ""}
+          {usd(perKg)} per kilogram{weight === "1000" ? ", 15% less than four 250 g bags" : ""}
         </p>
         <p role="status" className="mt-3 min-h-6 text-base">
           {added && (
             <span className="inline-flex items-center gap-2">
               <Check size={18} aria-hidden="true" className="text-moss" />
-              Добавлено: {weight === "250" ? "250 г" : "1 кг"}, {grind.toLowerCase()}.{" "}
+              Added: {weight === "250" ? "250 g" : "1 kg"}, {grind.toLowerCase()}.{" "}
               <Link href="/cart" className="underline underline-offset-4">
-                Открыть корзину
+                Open cart
               </Link>
             </span>
           )}

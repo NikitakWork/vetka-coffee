@@ -1,4 +1,4 @@
-/** Фото с Unsplash (Unsplash License, бесплатно, в том числе в коммерческих проектах). Авторы и страницы проверены вручную. */
+/** Photos from Unsplash (Unsplash License, free including commercial use). Authors and pages were checked by hand. */
 export interface PhotoInfo {
   src: string;
   width: number;
@@ -14,7 +14,7 @@ export const PHOTOS = {
     src: "/photos/cherries.jpg",
     width: 1600,
     height: 1067,
-    alt: "Ветка кофейного дерева со спелыми красными ягодами и тёмными листьями",
+    alt: "Coffee tree branch with ripe red cherries and dark leaves",
     author: "Sara Hobbs",
     authorUrl: "https://unsplash.com/@saranhobbs",
     pageUrl: "https://unsplash.com/photos/red-coffee-cherries-on-branch-dWUOvA4I6IE",
@@ -23,7 +23,7 @@ export const PHOTOS = {
     src: "/photos/roaster.jpg",
     width: 1600,
     height: 1067,
-    alt: "Обжаренные зёрна в барабане: лопасть перемешивает партию",
+    alt: "Roasted beans in the drum: a paddle stirs the batch",
     author: "Ichsan Chairul",
     authorUrl: "https://unsplash.com/@__humanbean",
     pageUrl: "https://unsplash.com/photos/freshly-roasted-coffee-beans-in-a-roaster-machine-iwcZmTKFo0w",
@@ -32,7 +32,7 @@ export const PHOTOS = {
     src: "/photos/drying.jpg",
     width: 1600,
     height: 1947,
-    alt: "Работник переворачивает лопатой кофе, сушащийся на открытой площадке",
+    alt: "A worker turns coffee drying on an open patio with a rake",
     author: "Trevin Jensen",
     authorUrl: "https://unsplash.com/@christrevino",
     pageUrl: "https://unsplash.com/photos/man-raking-coffee-beans-on-drying-mats-s-PiaFydfRU",
@@ -41,7 +41,7 @@ export const PHOTOS = {
     src: "/photos/v60.jpg",
     width: 1600,
     height: 2400,
-    alt: "Тонкая струя воды из гусиной шеи в стеклянную воронку с бумажным фильтром",
+    alt: "A thin stream of water from a gooseneck kettle into a glass dripper with a paper filter",
     author: "Faris Ristiansyah",
     authorUrl: "https://unsplash.com/@farisr___",
     pageUrl: "https://unsplash.com/photos/coffee-brewing-in-glass-dripper-PUIAoHZzg5Q",

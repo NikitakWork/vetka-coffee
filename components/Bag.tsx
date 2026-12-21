@@ -16,7 +16,7 @@ function splitName(name: string): string[] {
   return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
 }
 
-/** Собственная иллюстрация упаковки: не фото и не чужой бренд. */
+/** Our own packaging illustration: not a photo and not someone else's brand. */
 export function Bag({
   product,
   className,
@@ -35,7 +35,7 @@ export function Bag({
       className={className}
       role={decorative ? undefined : "img"}
       aria-hidden={decorative || undefined}
-      aria-label={decorative ? undefined : `Упаковка кофе ${product.name}, ${country}`}
+      aria-label={decorative ? undefined : `Coffee bag: ${product.name}, ${country}`}
     >
       <ellipse cx="120" cy="310" rx="92" ry="6" fill="#2b1e18" opacity="0.14" />
       <path
@@ -92,7 +92,7 @@ export function Bag({
         style={{ font: "400 9px var(--font-golos), sans-serif" }}
         fill="#6b6258"
       >
-        {product.altitude} м
+        {product.altitude} m
       </text>
     </svg>
   );

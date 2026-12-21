@@ -16,7 +16,7 @@
   --font-serif: var(--font-literata), "Georgia", serif;
   --font-sans: var(--font-golos), system-ui, sans-serif;
 
-  /* шкала 1.25, fluid */
+  /* 1.25 scale, fluid */
   --text-xs: 0.8rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -69,7 +69,7 @@ h4 {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Фокус: двойное кольцо видно и на светлом, и на тёмном фоне */
+/* Focus: the double ring is visible on both light and dark backgrounds */
 :focus-visible {
   outline: 2px solid var(--color-espresso);
   outline-offset: 2px;
@@ -82,7 +82,7 @@ h4 {
   box-shadow: 0 0 0 5px var(--color-espresso);
 }
 
-/* Единственная анимация: шкала вкуса при появлении */
+/* The only animation: the taste scale on appearance */
 @keyframes scale-in {
   from {
     transform: scaleX(0);

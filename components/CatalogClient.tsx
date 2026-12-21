@@ -15,7 +15,7 @@ import { btnSecondary } from "./ui";
 
 type Sort = "default" | "price" | "bright" | "deep";
 
-const FILTER_GRINDS = ["Воронка", "Аэропресс", "Френч-пресс", "Эспрессо", "Мока"];
+const FILTER_GRINDS = ["Pour-over", "AeroPress", "French press", "Espresso", "Moka pot"];
 
 function toggle<T>(list: T[], v: T): T[] {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
@@ -97,7 +97,7 @@ export function CatalogClient() {
   const panel = (
     <div className="space-y-5">
       <Group
-        legend="Страна"
+        legend="Country"
         selected={countries}
         onToggle={(id) => setCountries((l) => toggle(l, id))}
         options={FACETS.countries.map((c) => ({
@@ -107,7 +107,7 @@ export function CatalogClient() {
         }))}
       />
       <Group
-        legend="Обработка"
+        legend="Process"
         selected={processes}
         onToggle={(id) => setProcesses((l) => toggle(l, id))}
         options={FACETS.processes.map((c) => ({
@@ -117,7 +117,7 @@ export function CatalogClient() {
         }))}
       />
       <Group
-        legend="Вкус"
+        legend="Flavor"
         selected={profiles}
         onToggle={(id) => setProfiles((l) => toggle(l, id as Profile))}
         options={FACETS.profiles.map((c) => ({
@@ -127,7 +127,7 @@ export function CatalogClient() {
         }))}
       />
       <Group
-        legend="Помол"
+        legend="Grind"
         selected={grinds}
         onToggle={(id) => setGrinds((l) => toggle(l, id))}
         options={FILTER_GRINDS.map((g) => ({
@@ -141,7 +141,7 @@ export function CatalogClient() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-12">
-      <aside aria-label="Фильтры" className="lg:sticky lg:top-6 lg:self-start">
+      <aside aria-label="Filters" className="lg:sticky lg:top-6 lg:self-start">
         <button
           type="button"
           className={`${btnSecondary} w-full lg:hidden`}
@@ -150,13 +150,13 @@ export function CatalogClient() {
           onClick={() => setOpen((v) => !v)}
         >
           <SlidersHorizontal size={18} aria-hidden="true" />
-          Фильтры{active ? `, выбрано ${active}` : ""}
+          Filters{active ? `, ${active} selected` : ""}
         </button>
         <div id="filters" className={`${open ? "mt-4 block" : "hidden"} lg:mt-0 lg:block`}>
           {panel}
           {active > 0 && (
             <button type="button" onClick={reset} className="mt-4 inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
-              <X size={16} aria-hidden="true" /> Сбросить фильтры
+              <X size={16} aria-hidden="true" /> Reset filters
             </button>
           )}
         </div>
@@ -166,32 +166,32 @@ export function CatalogClient() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <p role="status" className="text-base">
             {list.length === products.length
-              ? `Показаны все ${products.length}`
-              : `Найдено ${list.length} из ${products.length}`}
+              ? `Showing all ${products.length}`
+              : `${list.length} of ${products.length} found`}
           </p>
           <label className="flex items-center gap-3 text-sm">
-            <span className="text-ash">Сортировка</span>
+            <span className="text-ash">Sort by</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
               className="min-h-11 rounded-[2px] border border-line bg-card px-3 text-base"
             >
-              <option value="default">По умолчанию</option>
-              <option value="price">Сначала дешевле</option>
-              <option value="bright">Сначала яркие</option>
-              <option value="deep">Сначала глубокие</option>
+              <option value="default">Default</option>
+              <option value="price">Cheapest first</option>
+              <option value="bright">Brightest first</option>
+              <option value="deep">Deepest first</option>
             </select>
           </label>
         </div>
 
         {list.length === 0 ? (
           <div className="border border-line-soft bg-card p-8">
-            <p className="font-serif text-xl">Под такие фильтры ничего не подходит</p>
+            <p className="font-serif text-xl">Nothing matches these filters</p>
             <p className="mt-2 max-w-[48ch] text-ash">
-              Попробуйте убрать один из признаков. Например, помол «Эспрессо» есть только у эспрессо и универсальных сортов.
+              Try removing one of the filters. For example, the Espresso grind is only available for espresso and all-round lots.
             </p>
             <button type="button" onClick={reset} className={`${btnSecondary} mt-5`}>
-              Сбросить фильтры
+              Reset filters
             </button>
           </div>
         ) : (

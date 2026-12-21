@@ -3,68 +3,68 @@ import { Accordion, Facts } from "@/components/Parts";
 import { container } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Доставка",
-  description: "Сроки, стоимость и способы доставки кофе Vetka по России: график обжарки, бесплатная доставка от 3 500 ₽, отслеживание.",
+  title: "Delivery",
+  description: "Delivery times, costs and methods for Vetka coffee across the US: roasting schedule, free shipping from $60, tracking.",
 };
 
 const QA: [string, string][] = [
   [
-    "Когда обжарят и отправят мой заказ?",
-    "Обжариваем по вторникам и пятницам. Заказ, оформленный до 14:00 во вторник, попадает в ту же обжарку; заказ после 14:00 во вторник, в среду или четверг уходит в пятничную обжарку. Отправляем на следующий день после обжарки, то есть в среду и в субботу.",
+    "When will my order be roasted and shipped?",
+    "We roast on Tuesdays and Fridays. An order placed before 2 p.m. on Tuesday goes into that day's roast; an order placed after 2 p.m. on Tuesday, or on Wednesday or Thursday, goes into the Friday roast. We ship the day after roasting, that is, on Wednesday and Saturday.",
   ],
   [
-    "Сколько идёт доставка?",
-    "По Санкт-Петербургу курьером 1–2 дня после отправки. По России транспортной компанией или Почтой 2–7 дней в зависимости от региона. Срок указан для обычных условий, в праздничные недели он может вырасти.",
+    "How long does delivery take?",
+    "Within Brookhaven by courier, 1–2 days after shipping. Across the US by carrier or postal service, 2–7 days depending on the region. The times are for normal conditions and may grow during holiday weeks.",
   ],
   [
-    "Сколько стоит доставка?",
-    "350 ₽ при заказе до 3 500 ₽. От 3 500 ₽ доставка по России бесплатная. Сумма считается по стоимости кофе без учёта доставки.",
+    "How much does shipping cost?",
+    "$6 on orders under $60. From $60, shipping across the US is free. The amount is calculated from the price of the coffee, excluding shipping.",
   ],
   [
-    "Можно ли забрать заказ самому?",
-    "Да, в обжарочной на Петроградской стороне, пн–пт с 10:00 до 18:00. Самовывоз бесплатный, заказ будет готов в день отправки. Адрес указан в письме с подтверждением. Напоминаем, что это учебный проект, заказы реально не принимаются.",
+    "Can I pick up my order myself?",
+    "Yes, at the roastery in Brookhaven, Monday to Friday from 10 a.m. to 6 p.m. Pickup is free, and your order will be ready on the shipping day. The address is in the confirmation email. As a reminder, this is a practice project and no orders are actually accepted.",
   ],
   [
-    "Как отследить посылку?",
-    "Трек-номер приходит на почту в день отправки. По нему можно смотреть посылку на сайте транспортной компании.",
+    "How do I track my parcel?",
+    "The tracking number arrives by email on the shipping day. You can use it to follow the parcel on the carrier's website.",
   ],
   [
-    "Насколько свежий кофе приедет?",
-    "Пакет приезжает на 3–8 день после обжарки. Это самый вкусный период: зерно уже отдохнуло, но ещё не выдохлось. Дата обжарки напечатана на каждом пакете.",
+    "How fresh will the coffee be?",
+    "The bag arrives 3–8 days after roasting. That is the tastiest period: the beans have rested but have not gone flat. The roast date is printed on every bag.",
   ],
   [
-    "Как вы мелете кофе?",
-    "Мелем в день обжарки под выбранный способ заваривания: воронка, аэропресс, френч-пресс, эспрессо или мока. Если способ не подошёл, напишите нам, подскажем настройку помола.",
+    "How do you grind the coffee?",
+    "We grind on the roasting day for the brewing method you choose: pour-over, AeroPress, French press, espresso or moka pot. If the method did not suit you, write to us and we will suggest a grind setting.",
   ],
   [
-    "Что делать, если кофе не понравился?",
-    "Напишите нам в течение 14 дней с момента получения. Мы подберём другой сорт или вернём деньги за невскрытые пакеты; вскрытый кофе возврату не подлежит, но мы постараемся помочь настроить рецепт.",
+    "What if I do not like the coffee?",
+    "Write to us within 14 days of receiving it. We will pick another lot or refund unopened bags; opened coffee cannot be returned, but we will try to help you adjust the recipe.",
   ],
 ];
 
 export default function Delivery() {
   return (
     <div className={`${container} py-10 md:py-14`}>
-      <h1 className="text-4xl">Доставка и оплата</h1>
+      <h1 className="text-4xl">Delivery and payment</h1>
       <p className="prose-serif mt-4 text-ash">
-        Мы обжариваем под заказ, поэтому кофе отправляется не в день оформления, а на следующий день после ближайшей обжарки.
+        We roast to order, so coffee ships not on the day you place the order but the day after the next roast.
       </p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
-          <h2 className="mb-5 text-2xl">Коротко</h2>
+          <h2 className="mb-5 text-2xl">At a glance</h2>
           <Facts
             rows={[
-              ["Обжарка", "вторник и пятница"],
-              ["Отправка", "среда и суббота"],
-              ["Срок в пути", "1–2 дня по Петербургу, 2–7 по России"],
-              ["Стоимость", "350 ₽, бесплатно от 3 500 ₽"],
-              ["Самовывоз", "бесплатно, пн–пт 10:00–18:00"],
+              ["Roasting", "Tuesday and Friday"],
+              ["Shipping", "Wednesday and Saturday"],
+              ["Transit time", "1–2 days within Brookhaven, 2–7 across the US"],
+              ["Cost", "$6, free from $60"],
+              ["Pickup", "free, Mon–Fri 10 a.m.–6 p.m."],
             ]}
           />
         </div>
         <div>
-          <h2 className="mb-5 text-2xl">Вопросы и ответы</h2>
+          <h2 className="mb-5 text-2xl">Questions and answers</h2>
           <div className="border-t border-espresso/80">
             {QA.map(([q, a], i) => (
               <Accordion key={q} title={q} open={i === 0}>
