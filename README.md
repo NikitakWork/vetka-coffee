@@ -37,7 +37,7 @@ Deploy: import the repository into Vercel with default settings.
 
 ## Screenshots
 
-Folder [`docs/shots`](docs/shots): 375, 768 and 1440 px for the home page, catalog, product, About, delivery and cart. The screenshots were taken before the English translation, so they may still show the earlier Russian interface.
+Folder [`docs/shots`](docs/shots): 375, 768 and 1440 px for the home page, catalog, product, About, delivery and cart.
 
 | 1440 | 375 |
 |---|---|
