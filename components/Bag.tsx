@@ -61,7 +61,9 @@ export function Bag({
           key={l}
           x="60"
           y={nameY + i * 22}
-          style={{ font: "500 20px var(--font-literata), Georgia, serif" }}
+          style={{
+            font: `500 ${Math.min(20, (20 * 10.5) / l.length).toFixed(1)}px var(--font-literata), Georgia, serif`,
+          }}
           fill="#2b1e18"
         >
           {l}
